@@ -186,7 +186,7 @@
     "dashedName": "build-jwt-protected-routes",
     "isIntegrated": false,
     "isPublic": true,
-    "currentLesson": 0,
+    "currentLesson": 6,
     "runTestsOnWatch": true,
     "seedEveryLesson": false,
     "isResetEnabled": false,
