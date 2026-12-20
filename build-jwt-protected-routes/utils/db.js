@@ -1,11 +1,31 @@
-import fs from 'fs';
+const fs = require('fs');
+const path = require('path');
 
-const DB_PATH = './data/users.json'; // use whatever path your starter file already had
+const DB_PATH = path.join(__dirname, '..', 'data', 'users.json');
 
-export function readUsers() {
-  const data = fs.readFileSync(DB_PATH, 'utf8').trim();
-  if (!data) {
+function readUsers() {
+  if (!fs.existsSync(DB_PATH)) {
     return [];
   }
+  const data = fs.readFileSync(DB_PATH, 'utf8');
   return JSON.parse(data);
 }
+
+function writeUsers(users) {
+  fs.writeFileSync(DB_PATH, JSON.stringify(users, null, 2), 'utf8');
+}
+
+function findByEmail(email) {
+  return readUsers().find((u) => u.email === email) || null;
+}
+
+function findById(id) {
+  return readUsers().find((u) => u.id === id) || null;
+}
+
+module.exports = {
+  readUsers,
+  writeUsers,
+  findByEmail,
+  findById,
+};
